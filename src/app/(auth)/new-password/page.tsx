@@ -14,4 +14,4 @@ const NewPasswordPage = ({}) => {
     )
 }
 
-export default NewPasswordPage;
+export default NewPasswordPage

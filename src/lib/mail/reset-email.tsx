@@ -135,4 +135,4 @@ Need help? Contact us at support@letskraack.com
 
 © ${new Date().getFullYear()} LetsKraack. All rights reserved.
     `.trim()
-}   
+}

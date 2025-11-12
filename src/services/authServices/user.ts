@@ -8,7 +8,7 @@ import {
     normalizeSignupPayload,
     toPublicUser,
 } from './utils'
-import { generateVerificationToken } from './token';
+import { generateVerificationToken } from './token'
 import { sendVerificationEmail } from './mail'
 
 export const userServices = async (payload: SignupRequestBody) => {
@@ -68,7 +68,8 @@ export const userServices = async (payload: SignupRequestBody) => {
 
     return {
         user: toPublicUser(newUser),
-        message: 'Verification email has been sent to your email address. Please check your inbox.',
+        message:
+            'Verification email has been sent to your email address. Please check your inbox.',
         emailSent: true,
     }
 }

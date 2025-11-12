@@ -13,8 +13,6 @@ export enum UserRole {
     SUPER_ADMIN = 'SUPER_ADMIN',
 }
 
-
-
 export const usersTable = pgTable('user', {
     id: text('id')
         .primaryKey()
@@ -26,18 +24,16 @@ export const usersTable = pgTable('user', {
     image: text('image'),
     password: text('password'),
     role: text('role').$type<UserRole>().default(UserRole.USER),
-  isTwoFactorEnabled: boolean('isTwoFactorEnabled').default(false),
-  // Optional reference id to a two-factor confirmation record (not enforced as FK
-  // to avoid circular constraints). Stores the id from `twoFactorConfirmation` table
-  // when present so you can query both directions without requiring a DB-level FK.
-  twoFactorConfirmationId: text('twoFactorConfirmationId'),
+    isTwoFactorEnabled: boolean('isTwoFactorEnabled').default(false),
+    // Optional reference id to a two-factor confirmation record (not enforced as FK
+    // to avoid circular constraints). Stores the id from `twoFactorConfirmation` table
+    // when present so you can query both directions without requiring a DB-level FK.
+    twoFactorConfirmationId: text('twoFactorConfirmationId'),
     createdAt: timestamp('created_at', { mode: 'date' }).defaultNow(),
     updatedAt: timestamp('updated_at', { mode: 'date' }).$onUpdate(
         () => new Date()
     ),
 })
-
-
 
 export type AdapterAccountType = 'oauth' | 'oidc' | 'email' | 'webauthn'
 
@@ -66,77 +62,100 @@ export const accountsTable = pgTable(
 )
 
 export const verificationTokensTable = pgTable(
-  "verificationToken",
-  {
-    id: text("id").notNull().$defaultFn(() => crypto.randomUUID()),
-    token: text("token").notNull().unique(),
-    email: text("email").notNull(),
-    expires: timestamp("expires", { mode: "date" }).notNull(),
-  },
-  (verificationToken) => [
+    'verificationToken',
     {
-      compositePk: primaryKey({
-        columns: [verificationToken.id, verificationToken.token, verificationToken.email],
-      }),
+        id: text('id')
+            .notNull()
+            .$defaultFn(() => crypto.randomUUID()),
+        token: text('token').notNull().unique(),
+        email: text('email').notNull(),
+        expires: timestamp('expires', { mode: 'date' }).notNull(),
     },
-  ]
+    (verificationToken) => [
+        {
+            compositePk: primaryKey({
+                columns: [
+                    verificationToken.id,
+                    verificationToken.token,
+                    verificationToken.email,
+                ],
+            }),
+        },
+    ]
 )
 
-export const resetPasswordTokensTable = pgTable("resetPasswordToken",  {
-    id: text("id").notNull().$defaultFn(() => crypto.randomUUID()),
-    token: text("token").notNull().unique(),
-    email: text("email").notNull(),
-    expires: timestamp("expires", { mode: "date" }).notNull(),
-  },
-  (resetPasswordToken) => [
+export const resetPasswordTokensTable = pgTable(
+    'resetPasswordToken',
     {
-      compositePk: primaryKey({
-        columns: [resetPasswordToken.token, resetPasswordToken.email],
-        }),
+        id: text('id')
+            .notNull()
+            .$defaultFn(() => crypto.randomUUID()),
+        token: text('token').notNull().unique(),
+        email: text('email').notNull(),
+        expires: timestamp('expires', { mode: 'date' }).notNull(),
     },
+    (resetPasswordToken) => [
+        {
+            compositePk: primaryKey({
+                columns: [resetPasswordToken.token, resetPasswordToken.email],
+            }),
+        },
     ]
 )
 
 export const twoFactorTokensTable = pgTable(
-  "twoFactorTokens",
-  {
-    id: text("id").notNull().$defaultFn(() => crypto.randomUUID()),
-    token: text("token").notNull().unique(),
-    email: text("email").notNull(),
-    expires: timestamp("expires", { mode: "date" }).notNull(),
-  },
-  (twoFactorTokens) => [
+    'twoFactorTokens',
     {
-      compositePk: primaryKey({
-        columns: [twoFactorTokens.id, twoFactorTokens.token, twoFactorTokens.email],
-      }),
+        id: text('id')
+            .notNull()
+            .$defaultFn(() => crypto.randomUUID()),
+        token: text('token').notNull().unique(),
+        email: text('email').notNull(),
+        expires: timestamp('expires', { mode: 'date' }).notNull(),
     },
-  ]
+    (twoFactorTokens) => [
+        {
+            compositePk: primaryKey({
+                columns: [
+                    twoFactorTokens.id,
+                    twoFactorTokens.token,
+                    twoFactorTokens.email,
+                ],
+            }),
+        },
+    ]
 )
 
-export const twoFactorConfirmationTable = pgTable(
-  "twoFactorConfirmation",
-  {
-    id: text("id").notNull().$defaultFn(() => crypto.randomUUID()),
-    expires: timestamp("expires", { mode: "date" }).notNull(),
-    userId: text("userId").notNull().references(() => usersTable.id, { onDelete: 'cascade' }).unique(),
-
-  }
-)
+export const twoFactorConfirmationTable = pgTable('twoFactorConfirmation', {
+    id: text('id')
+        .notNull()
+        .$defaultFn(() => crypto.randomUUID()),
+    expires: timestamp('expires', { mode: 'date' }).notNull(),
+    userId: text('userId')
+        .notNull()
+        .references(() => usersTable.id, { onDelete: 'cascade' })
+        .unique(),
+})
 export type InsertUser = typeof usersTable.$inferInsert
 export type SelectUser = typeof usersTable.$inferSelect
 
 export type InsertAccount = typeof accountsTable.$inferInsert
 export type SelectAccount = typeof accountsTable.$inferSelect
 
-export type InsertVerificationToken = typeof verificationTokensTable.$inferInsert
-export type SelectVerificationToken = typeof verificationTokensTable.$inferSelect
+export type InsertVerificationToken =
+    typeof verificationTokensTable.$inferInsert
+export type SelectVerificationToken =
+    typeof verificationTokensTable.$inferSelect
 
-export type InsertResetPasswordToken = typeof resetPasswordTokensTable.$inferInsert
-export type SelectResetPasswordToken = typeof resetPasswordTokensTable.$inferSelect
+export type InsertResetPasswordToken =
+    typeof resetPasswordTokensTable.$inferInsert
+export type SelectResetPasswordToken =
+    typeof resetPasswordTokensTable.$inferSelect
 
 export type InsertTwoFactorToken = typeof twoFactorTokensTable.$inferInsert
 export type SelectTwoFactorToken = typeof twoFactorTokensTable.$inferSelect
 
-export type InsertTwoFactorConfirmation = typeof twoFactorConfirmationTable.$inferInsert
-export type SelectTwoFactorConfirmation = typeof twoFactorConfirmationTable.$inferSelect
+export type InsertTwoFactorConfirmation =
+    typeof twoFactorConfirmationTable.$inferInsert
+export type SelectTwoFactorConfirmation =
+    typeof twoFactorConfirmationTable.$inferSelect

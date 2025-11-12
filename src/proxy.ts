@@ -38,13 +38,15 @@ export default auth((req) => {
     const isAccessingProtectedRoute = !isPublicRoute && !isPublicRouteByPrefix
 
     if (!isLoggedIn && isAccessingProtectedRoute) {
-        let callbackUrl = nextUrl.pathname;
-        if(nextUrl.search) {
+        let callbackUrl = nextUrl.pathname
+        if (nextUrl.search) {
             callbackUrl += nextUrl.search
         }
         nextUrl.searchParams.set('callbackUrl', callbackUrl)
         const encodeCallbackUrl = encodeURIComponent(callbackUrl)
-        return Response.redirect(new URL(`/login?callbackUrl=${encodeCallbackUrl}`, nextUrl))
+        return Response.redirect(
+            new URL(`/login?callbackUrl=${encodeCallbackUrl}`, nextUrl)
+        )
     }
 
     return null

@@ -50,8 +50,7 @@ export default function VerifyEmailPage() {
             } catch (err) {
                 if (axios.isAxiosError(err)) {
                     const message =
-                        err.response?.data?.message ||
-                        'Failed to verify email.'
+                        err.response?.data?.message || 'Failed to verify email.'
                     setError(message)
                 } else {
                     setError('An error occurred while verifying your email.')

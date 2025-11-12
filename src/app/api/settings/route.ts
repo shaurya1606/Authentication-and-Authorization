@@ -14,10 +14,7 @@ export async function POST(request: NextRequest) {
         const session = await auth()
 
         if (!session || !session.user || !session.user.id) {
-            return NextResponse.json(
-                { error: 'Unauthorized' },
-                { status: 401 }
-            )
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
         const body = await request.json()
@@ -27,12 +24,16 @@ export async function POST(request: NextRequest) {
 
         if (!validatedFields.success) {
             return NextResponse.json(
-                { error: 'Invalid fields', details: validatedFields.error.flatten() },
+                {
+                    error: 'Invalid fields',
+                    details: validatedFields.error.flatten(),
+                },
                 { status: 400 }
             )
         }
 
-        const { name, email, password, newPassword, role, isTwoFactorEnabled } = validatedFields.data
+        const { name, email, password, newPassword, role, isTwoFactorEnabled } =
+            validatedFields.data
 
         // Get current user from database
         const dbUser = await findUserById(session.user.id)
@@ -52,15 +53,16 @@ export async function POST(request: NextRequest) {
                 role?: UserRole
                 isTwoFactorEnabled?: boolean
             } = {}
-            
+
             if (name !== undefined) {
                 updateData.name = name
             }
 
             if (role !== undefined) {
-                updateData.role = role === 'USER' ? UserRole.USER : UserRole.ADMIN
+                updateData.role =
+                    role === 'USER' ? UserRole.USER : UserRole.ADMIN
             }
-            
+
             if (isTwoFactorEnabled !== undefined) {
                 updateData.isTwoFactorEnabled = isTwoFactorEnabled
             }
@@ -71,7 +73,7 @@ export async function POST(request: NextRequest) {
 
             return NextResponse.json({
                 success: true,
-                message: 'Settings updated successfully'
+                message: 'Settings updated successfully',
             })
         }
 
@@ -113,7 +115,8 @@ export async function POST(request: NextRequest) {
 
             return NextResponse.json({
                 success: true,
-                message: 'Verification email sent! Please verify your new email address.'
+                message:
+                    'Verification email sent! Please verify your new email address.',
             })
         }
 
@@ -127,7 +130,10 @@ export async function POST(request: NextRequest) {
                 )
             }
 
-            const passwordMatch = await bcrypt.compare(password, dbUser.password)
+            const passwordMatch = await bcrypt.compare(
+                password,
+                dbUser.password
+            )
             if (!passwordMatch) {
                 return NextResponse.json(
                     { error: 'Current password is incorrect' },
@@ -146,7 +152,10 @@ export async function POST(request: NextRequest) {
         }
 
         // Handle 2FA toggle
-        if (isTwoFactorEnabled !== undefined && isTwoFactorEnabled !== dbUser.isTwoFactorEnabled) {
+        if (
+            isTwoFactorEnabled !== undefined &&
+            isTwoFactorEnabled !== dbUser.isTwoFactorEnabled
+        ) {
             updateData.isTwoFactorEnabled = isTwoFactorEnabled
         }
 
@@ -157,9 +166,8 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
             success: true,
-            message: 'Settings updated successfully'
+            message: 'Settings updated successfully',
         })
-
     } catch (error) {
         console.error('Settings update error:', error)
         return NextResponse.json(

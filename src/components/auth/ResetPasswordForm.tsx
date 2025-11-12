@@ -38,7 +38,8 @@ export function ResetPasswordForm({
     const [error, setError] = useState<string>('')
     const [emailSent, setEmailSent] = useState(false)
     const searchParams = useSearchParams()
-    const urlError = searchParams.get('error') === 'OAuthAccountNotLinked'
+    const urlError =
+        searchParams.get('error') === 'OAuthAccountNotLinked'
             ? 'Your email is already in use. Please use another email'
             : ''
 

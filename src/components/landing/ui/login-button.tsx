@@ -44,7 +44,9 @@ export function LoginButton({
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-lg">
                         <DialogTitle>Login</DialogTitle>
-                        <DialogDescription>Please enter your credentials to log in.</DialogDescription>
+                        <DialogDescription>
+                            Please enter your credentials to log in.
+                        </DialogDescription>
                         <LoginForm
                             title="Welcome Back"
                             subtitle="Please enter your credentials"

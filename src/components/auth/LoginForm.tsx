@@ -73,15 +73,20 @@ export function LoginForm({
 
         startTransition(async () => {
             try {
-                const response = await axios.post('/api/auth/login', {
-                    email: values.email.trim(),
-                    password: values.password,
-                    twoFactorCode: values.twoFactorCode?.trim() || undefined,
-                }, {
-                    headers: {
-                        'Content-Type': 'application/json',
+                const response = await axios.post(
+                    '/api/auth/login',
+                    {
+                        email: values.email.trim(),
+                        password: values.password,
+                        twoFactorCode:
+                            values.twoFactorCode?.trim() || undefined,
                     },
-                })
+                    {
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    }
+                )
 
                 const message =
                     response.data?.message ?? 'Logged in successfully.'
@@ -139,7 +144,7 @@ export function LoginForm({
     }
 
     const onClickSocialLogin = (provider: string) => {
-        signIn(provider, { callbackUrl: callbackUrl  || DEFAULT_LOGIN_REDIRECT })
+        signIn(provider, { callbackUrl: callbackUrl || DEFAULT_LOGIN_REDIRECT })
     }
 
     const submitLabel = buttonLabel ?? 'Log In'
@@ -165,7 +170,6 @@ export function LoginForm({
             </div>
 
             <form className="my-8" onSubmit={form.handleSubmit(onSubmit)}>
-
                 {showTwoFactor && (
                     <Controller
                         name="twoFactorCode"
@@ -175,7 +179,9 @@ export function LoginForm({
                                 data-invalid={fieldState.invalid}
                                 className="mb-4"
                             >
-                                <Label htmlFor="twoFactorCode">Two-Factor Code</Label>
+                                <Label htmlFor="twoFactorCode">
+                                    Two-Factor Code
+                                </Label>
                                 <Input
                                     id="twoFactorCode"
                                     placeholder="123456"
@@ -214,7 +220,9 @@ export function LoginForm({
                                         disabled={isPending}
                                     />
                                     {fieldState.invalid && (
-                                        <FieldError errors={[fieldState.error]} />
+                                        <FieldError
+                                            errors={[fieldState.error]}
+                                        />
                                     )}
                                 </LabelInputContainer>
                             )}
@@ -232,7 +240,11 @@ export function LoginForm({
                                         <Input
                                             id="password"
                                             placeholder="••••••••"
-                                            type={showPassword ? 'text' : 'password'}
+                                            type={
+                                                showPassword
+                                                    ? 'text'
+                                                    : 'password'
+                                            }
                                             {...field}
                                             aria-invalid={fieldState.invalid}
                                             autoComplete="current-password"
@@ -253,7 +265,9 @@ export function LoginForm({
                                         </button>
                                     </div>
                                     {fieldState.invalid && (
-                                        <FieldError errors={[fieldState.error]} />
+                                        <FieldError
+                                            errors={[fieldState.error]}
+                                        />
                                     )}
                                 </LabelInputContainer>
                             )}

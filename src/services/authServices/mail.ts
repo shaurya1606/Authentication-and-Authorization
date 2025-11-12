@@ -3,11 +3,11 @@ import {
     VerificationEmailTemplate,
     VerificationEmailText,
 } from '@/lib/mail/verification-email'
+import { ResetEmailTemplate, ResetEmailText } from '@/lib/mail/reset-email'
 import {
-    ResetEmailTemplate,
-    ResetEmailText,
-} from '@/lib/mail/reset-email'
-import { TwoFactorEmailTemplate, TwoFactorEmailText } from '@/lib/mail/two-factor-email'
+    TwoFactorEmailTemplate,
+    TwoFactorEmailText,
+} from '@/lib/mail/two-factor-email'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -93,10 +93,7 @@ export const sendTwoFactorTokenEmail = async (
                 userName: userName || email.split('@')[0],
                 token,
             }),
-            text: TwoFactorEmailText(
-                userName || email.split('@')[0],
-                token
-            ),
+            text: TwoFactorEmailText(userName || email.split('@')[0], token),
         })
 
         if (error) {

@@ -1,4 +1,10 @@
-export const TwoFactorEmailTemplate = ({ userName, token }: { userName: string; token: string }) => `
+export const TwoFactorEmailTemplate = ({
+    userName,
+    token,
+}: {
+    userName: string
+    token: string
+}) => `
 <!doctype html>
 <html>
   <head>
@@ -26,6 +32,7 @@ export const TwoFactorEmailTemplate = ({ userName, token }: { userName: string; 
     </div>
   </body>
 </html>
-`;
+`
 
-export const TwoFactorEmailText = (userName: string, token: string) => `Hello ${userName},\n\nUse the code below to complete your two-factor authentication. It will expire in 5 minutes.\n\n${token}\n\nIf you did not request this code, ignore this email.\n\n— LetsKraack Team`;
+export const TwoFactorEmailText = (userName: string, token: string) =>
+    `Hello ${userName},\n\nUse the code below to complete your two-factor authentication. It will expire in 5 minutes.\n\n${token}\n\nIf you did not request this code, ignore this email.\n\n— LetsKraack Team`

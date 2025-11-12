@@ -58,7 +58,10 @@ export async function POST(request: Request) {
         const hashedPassword = await hashPassword(password)
 
         // Update user's password
-        await updateUserPasswordByEmail(resetPasswordToken.email, hashedPassword)
+        await updateUserPasswordByEmail(
+            resetPasswordToken.email,
+            hashedPassword
+        )
 
         // Delete the used token
         await deleteResetPasswordTokenById(resetPasswordToken.id)

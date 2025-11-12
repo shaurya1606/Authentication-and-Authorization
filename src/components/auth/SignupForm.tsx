@@ -86,7 +86,6 @@ export function SignupForm({
 
                 setSuccess(message)
                 setEmailSent(isEmailSent)
-
             } catch (err) {
                 if (axios.isAxiosError(err)) {
                     const message =

@@ -1,8 +1,7 @@
 // import { auth, signOut } from '@/auth'
-"use client"
+'use client'
 import { signOut } from 'next-auth/react'
-import  useCurrentUser  from '@/lib/hooks/useCurrentUser'
-
+import useCurrentUser from '@/lib/hooks/useCurrentUser'
 
 const DashboardPage = () => {
     // const session = await auth() ===== server side
@@ -27,7 +26,9 @@ const DashboardPage = () => {
             </form> */}
             {user?.email}
 
-            <button onClick={onClick} className='bg-amber-200'>Sign out</button>
+            <button onClick={onClick} className="bg-amber-200">
+                Sign out
+            </button>
         </div>
     )
 }

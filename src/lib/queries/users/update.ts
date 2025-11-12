@@ -41,8 +41,5 @@ export async function updateUserById(
         isTwoFactorEnabled?: boolean
     }
 ): Promise<void> {
-    await db
-        .update(usersTable)
-        .set(data)
-        .where(eq(usersTable.id, userId))
+    await db.update(usersTable).set(data).where(eq(usersTable.id, userId))
 }

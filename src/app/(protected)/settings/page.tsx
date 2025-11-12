@@ -19,26 +19,31 @@ export default function SettingsPage() {
     const { data: session, update } = useSession()
     const router = useRouter()
     const [isPending, startTransition] = useTransition()
-    const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+    const [message, setMessage] = useState<{
+        type: 'success' | 'error'
+        text: string
+    } | null>(null)
 
     const {
         register,
         handleSubmit,
         formState: { errors },
         reset,
-        watch
+        watch,
     } = useForm<SettingsFormData>({
         resolver: zodResolver(settingsSchema),
         defaultValues: {
             name: session?.user?.name || '',
             email: session?.user?.email || '',
-            role: (session?.user?.role === 'USER' || session?.user?.role === 'ADMIN') 
-                ? session.user.role 
-                : 'USER',
+            role:
+                session?.user?.role === 'USER' ||
+                session?.user?.role === 'ADMIN'
+                    ? session.user.role
+                    : 'USER',
             isTwoFactorEnabled: session?.user?.twoFactorEnabled || false,
             password: '',
-            newPassword: ''
-        }
+            newPassword: '',
+        },
     })
 
     const isTwoFactorEnabled = watch('isTwoFactorEnabled')
@@ -46,31 +51,36 @@ export default function SettingsPage() {
 
     const onSubmit = async (data: SettingsFormData) => {
         setMessage(null)
-        
+
         startTransition(async () => {
             try {
                 const response = await axios.post('/api/settings', data)
-                
+
                 if (response.data.success) {
                     setMessage({ type: 'success', text: response.data.message })
-                    
+
                     // Update session to reflect changes
                     await update()
-                    
+
                     // Refresh router to get updated data
                     router.refresh()
-                    
+
                     // Reset password fields
                     reset({
                         ...data,
                         password: '',
-                        newPassword: ''
+                        newPassword: '',
                     })
                 } else {
-                    setMessage({ type: 'error', text: response.data.error || 'Failed to update settings' })
+                    setMessage({
+                        type: 'error',
+                        text:
+                            response.data.error || 'Failed to update settings',
+                    })
                 }
             } catch (error: any) {
-                const errorMessage = error.response?.data?.error || 'Something went wrong'
+                const errorMessage =
+                    error.response?.data?.error || 'Something went wrong'
                 setMessage({ type: 'error', text: errorMessage })
             }
         })
@@ -101,8 +111,10 @@ export default function SettingsPage() {
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                     {/* User Info Card */}
                     <div className="border rounded-lg p-6 space-y-4">
-                        <h2 className="text-xl font-semibold">Profile Information</h2>
-                        
+                        <h2 className="text-xl font-semibold">
+                            Profile Information
+                        </h2>
+
                         <div className="space-y-2">
                             <Label htmlFor="name">Name</Label>
                             <Input
@@ -112,7 +124,9 @@ export default function SettingsPage() {
                                 placeholder="Enter your name"
                             />
                             {errors.name && (
-                                <p className="text-sm text-red-500">{errors.name.message}</p>
+                                <p className="text-sm text-red-500">
+                                    {errors.name.message}
+                                </p>
                             )}
                         </div>
 
@@ -126,7 +140,9 @@ export default function SettingsPage() {
                                 placeholder="Enter your email"
                             />
                             {errors.email && (
-                                <p className="text-sm text-red-500">{errors.email.message}</p>
+                                <p className="text-sm text-red-500">
+                                    {errors.email.message}
+                                </p>
                             )}
                             {session?.user?.isOAuth && (
                                 <p className="text-sm text-muted-foreground">
@@ -147,19 +163,34 @@ export default function SettingsPage() {
                                 <option value="ADMIN">👑 Admin</option>
                             </select>
                             {errors.role && (
-                                <p className="text-sm text-red-500">{errors.role.message}</p>
+                                <p className="text-sm text-red-500">
+                                    {errors.role.message}
+                                </p>
                             )}
                             <div className="flex items-center gap-2">
-                                <p className="text-sm text-muted-foreground">Current role:</p>
-                                <Badge variant={currentRole === 'ADMIN' ? 'default' : 'secondary'}>
-                                    {currentRole === 'ADMIN' ? '👑 Admin' : '👤 User'}
+                                <p className="text-sm text-muted-foreground">
+                                    Current role:
+                                </p>
+                                <Badge
+                                    variant={
+                                        currentRole === 'ADMIN'
+                                            ? 'default'
+                                            : 'secondary'
+                                    }
+                                >
+                                    {currentRole === 'ADMIN'
+                                        ? '👑 Admin'
+                                        : '👤 User'}
                                 </Badge>
                             </div>
                         </div>
 
                         <div className="pt-2">
                             <p className="text-sm text-muted-foreground">
-                                <strong>Account Type:</strong> {session?.user?.isOAuth ? 'OAuth' : 'Credentials'}
+                                <strong>Account Type:</strong>{' '}
+                                {session?.user?.isOAuth
+                                    ? 'OAuth'
+                                    : 'Credentials'}
                             </p>
                         </div>
                     </div>
@@ -168,9 +199,11 @@ export default function SettingsPage() {
                     {!session?.user?.isOAuth && (
                         <div className="border rounded-lg p-6 space-y-4">
                             <h2 className="text-xl font-semibold">Security</h2>
-                            
+
                             <div className="space-y-2">
-                                <Label htmlFor="password">Current Password</Label>
+                                <Label htmlFor="password">
+                                    Current Password
+                                </Label>
                                 <Input
                                     id="password"
                                     type="password"
@@ -179,12 +212,16 @@ export default function SettingsPage() {
                                     placeholder="Enter current password"
                                 />
                                 {errors.password && (
-                                    <p className="text-sm text-red-500">{errors.password.message}</p>
+                                    <p className="text-sm text-red-500">
+                                        {errors.password.message}
+                                    </p>
                                 )}
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="newPassword">New Password</Label>
+                                <Label htmlFor="newPassword">
+                                    New Password
+                                </Label>
                                 <Input
                                     id="newPassword"
                                     type="password"
@@ -193,7 +230,9 @@ export default function SettingsPage() {
                                     placeholder="Enter new password"
                                 />
                                 {errors.newPassword && (
-                                    <p className="text-sm text-red-500">{errors.newPassword.message}</p>
+                                    <p className="text-sm text-red-500">
+                                        {errors.newPassword.message}
+                                    </p>
                                 )}
                                 <p className="text-sm text-muted-foreground">
                                     Leave blank to keep current password
@@ -204,8 +243,10 @@ export default function SettingsPage() {
 
                     {/* Two Factor Authentication Card */}
                     <div className="border rounded-lg p-6 space-y-4">
-                        <h2 className="text-xl font-semibold">Two-Factor Authentication</h2>
-                        
+                        <h2 className="text-xl font-semibold">
+                            Two-Factor Authentication
+                        </h2>
+
                         <div className="flex items-center space-x-2">
                             <input
                                 type="checkbox"
@@ -214,20 +255,24 @@ export default function SettingsPage() {
                                 disabled={isPending || session?.user?.isOAuth}
                                 className="h-4 w-4 rounded border-gray-300"
                             />
-                            <Label htmlFor="isTwoFactorEnabled" className="cursor-pointer">
+                            <Label
+                                htmlFor="isTwoFactorEnabled"
+                                className="cursor-pointer"
+                            >
                                 Enable Two-Factor Authentication
                             </Label>
                         </div>
-                        
+
                         <p className="text-sm text-muted-foreground">
                             {isTwoFactorEnabled
                                 ? '✅ Two-factor authentication is enabled for your account'
                                 : '❌ Two-factor authentication is currently disabled'}
                         </p>
-                        
+
                         {session?.user?.isOAuth && (
                             <p className="text-sm text-muted-foreground">
-                                Two-factor authentication is not available for OAuth accounts
+                                Two-factor authentication is not available for
+                                OAuth accounts
                             </p>
                         )}
                     </div>

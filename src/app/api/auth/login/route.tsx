@@ -2,11 +2,23 @@ import { NextResponse } from 'next/server'
 import { signIn } from '@/auth'
 import { DEFAULT_LOGIN_REDIRECT } from '@/route'
 import { AuthError } from 'next-auth'
-import { generateVerificationToken, generateTwoFactorToken } from '@/services/authServices/token'
+import {
+    generateVerificationToken,
+    generateTwoFactorToken,
+} from '@/services/authServices/token'
 import { findUserByEmail } from '@/lib/queries/users/select'
-import { sendVerificationEmail, sendTwoFactorTokenEmail } from '@/services/authServices/mail'
-import { findTwoFactorTokenByEmail, findTwoFactorTokenConfirmationByUserId } from '@/lib/queries/token/select'
-import { deleteTwoFactorTokenById, deleteTwoFactorConfirmationById } from '@/lib/queries/token/delete'
+import {
+    sendVerificationEmail,
+    sendTwoFactorTokenEmail,
+} from '@/services/authServices/mail'
+import {
+    findTwoFactorTokenByEmail,
+    findTwoFactorTokenConfirmationByUserId,
+} from '@/lib/queries/token/select'
+import {
+    deleteTwoFactorTokenById,
+    deleteTwoFactorConfirmationById,
+} from '@/lib/queries/token/delete'
 import { createTwoFactorTokenConfirmation } from '@/lib/queries/token/insert'
 
 export async function POST(request: Request) {
@@ -85,12 +97,17 @@ export async function POST(request: Request) {
 
                 if (!/^\d{6}$/.test(sanitizedCode)) {
                     return NextResponse.json(
-                        { message: 'Invalid two-factor authentication code format.' },
+                        {
+                            message:
+                                'Invalid two-factor authentication code format.',
+                        },
                         { status: 400 }
                     )
                 }
 
-                const twoFactorToken = await findTwoFactorTokenByEmail(existingUser.email)
+                const twoFactorToken = await findTwoFactorTokenByEmail(
+                    existingUser.email
+                )
                 if (!twoFactorToken || twoFactorToken.token !== sanitizedCode) {
                     return NextResponse.json(
                         { message: 'Invalid two-factor authentication code' },
@@ -98,30 +115,39 @@ export async function POST(request: Request) {
                     )
                 }
 
-                const hasExpired = new Date(twoFactorToken.expires) < new Date();
+                const hasExpired = new Date(twoFactorToken.expires) < new Date()
 
                 if (hasExpired) {
                     await deleteTwoFactorTokenById(twoFactorToken.id)
                     return NextResponse.json(
-                        { message: 'Two-factor authentication code has expired' },
+                        {
+                            message:
+                                'Two-factor authentication code has expired',
+                        },
                         { status: 401 }
                     )
                 }
 
                 await deleteTwoFactorTokenById(twoFactorToken.id)
 
-                const existingTwoFactorConfirmation = await findTwoFactorTokenConfirmationByUserId(existingUser.id)
+                const existingTwoFactorConfirmation =
+                    await findTwoFactorTokenConfirmationByUserId(
+                        existingUser.id
+                    )
                 if (existingTwoFactorConfirmation) {
-                    await deleteTwoFactorConfirmationById(existingTwoFactorConfirmation.id)
+                    await deleteTwoFactorConfirmationById(
+                        existingTwoFactorConfirmation.id
+                    )
                 }
 
                 await createTwoFactorTokenConfirmation({
                     userId: existingUser.id,
                     expires: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
                 })
-
             } else {
-                const twoFactorToken = await generateTwoFactorToken(existingUser.email)
+                const twoFactorToken = await generateTwoFactorToken(
+                    existingUser.email
+                )
 
                 const emailResult = await sendTwoFactorTokenEmail(
                     existingUser.email,
@@ -130,7 +156,10 @@ export async function POST(request: Request) {
                 )
 
                 if (!emailResult.success) {
-                    console.error('Failed to send 2FA code email:', emailResult.error)
+                    console.error(
+                        'Failed to send 2FA code email:',
+                        emailResult.error
+                    )
                     return NextResponse.json(
                         {
                             message:
@@ -162,7 +191,6 @@ export async function POST(request: Request) {
         }
     }
 
-
     // Here you would typically add logic to authenticate the user
 
     try {
@@ -176,7 +204,10 @@ export async function POST(request: Request) {
         if (result === null || result === false) {
             // treat this as sign-in blocked (could be 2FA requirement or unverified email)
             return NextResponse.json(
-                { message: 'Sign-in blocked (credentials rejected)', twoFactorBlocked: true },
+                {
+                    message: 'Sign-in blocked (credentials rejected)',
+                    twoFactorBlocked: true,
+                },
                 { status: 403 }
             )
         }
@@ -198,7 +229,10 @@ export async function POST(request: Request) {
                         { status: 401 }
                     )
                 }
-                return NextResponse.json({ message: 'Authentication error' }, { status: 401 })
+                return NextResponse.json(
+                    { message: 'Authentication error' },
+                    { status: 401 }
+                )
             }
         } catch (e) {
             // ignore instanceof checks failing due to different runtime shapes
@@ -206,7 +240,10 @@ export async function POST(request: Request) {
 
         // Fallback: return the error message with 500 so client can see what happened
         console.error('Sign-in error:', error)
-        return NextResponse.json({ message: error?.message ?? 'Authentication error' }, { status: 500 })
+        return NextResponse.json(
+            { message: error?.message ?? 'Authentication error' },
+            { status: 500 }
+        )
     }
     return NextResponse.json(
         {

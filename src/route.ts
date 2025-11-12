@@ -11,7 +11,13 @@ export const publicRoutes = ['/', '/verify-email']
 
 export const publicRoutePrefixes: string[] = []
 
-export const authRoutes = ['/login', '/signup', '/error', '/reset-password', '/new-password']
+export const authRoutes = [
+    '/login',
+    '/signup',
+    '/error',
+    '/reset-password',
+    '/new-password',
+]
 
 export const apiAuthPrefix = '/api/auth'
 

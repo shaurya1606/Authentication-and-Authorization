@@ -28,8 +28,7 @@ export async function POST(req: Request) {
             // For security, don't reveal if user exists or not
             return NextResponse.json(
                 {
-                    message:
-                        'A password reset link has been sent.',
+                    message: 'A password reset link has been sent.',
                     emailSent: true,
                 },
                 { status: 200 }
@@ -62,8 +61,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json(
             {
-                message:
-                    'A password reset link has been sent.',
+                message: 'A password reset link has been sent.',
                 emailSent: true,
             },
             { status: 200 }

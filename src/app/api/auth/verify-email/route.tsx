@@ -65,7 +65,10 @@ export async function POST(request: Request) {
         console.log('Deleting used token:', verificationToken.id)
         await deleteVerificationTokenById(verificationToken.id)
 
-        console.log('Email verification successful for:', verificationToken.email)
+        console.log(
+            'Email verification successful for:',
+            verificationToken.email
+        )
         return NextResponse.json(
             { message: 'Email verified successfully! You can now login.' },
             { status: 200 }
