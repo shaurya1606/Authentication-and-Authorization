@@ -3,7 +3,7 @@ import { NewPasswordForm } from '@/components/auth/NewPasswordForm'
 
 const NewPasswordPage = ({}) => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-900 to-black p-4">
+        <div className="min-h-screen flex items-center justify-center  from-neutral-900 to-black p-4">
             <NewPasswordForm
                 title="New Password"
                 subtitle="Please enter your new password"
