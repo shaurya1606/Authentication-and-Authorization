@@ -7,7 +7,7 @@ Summary
 - Styling: Tailwind CSS
 - Animations: GSAP / Framer Motion (where used)
 - Purpose: Demonstration and implementation of authentication flows, protected routes, and UI components for an event-style site.
-
+ 
 ## Table of Contents
 - Getting started
 - Development
